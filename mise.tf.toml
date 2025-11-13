@@ -1,0 +1,35 @@
+[tools]
+terraform = "1.11.4"
+
+[tasks.ensure_prov_vars]
+dir = "_provisioner"
+silent = true
+quiet = true
+run = '''
+tfvar="terraform.tfvars"
+if [ ! -f $tfvar ]; then
+  echo "${tfvar} is not found"
+  exit 1
+fi
+'''
+
+[tasks.prov]
+silent = true
+depends = ['ensure_prov_vars']
+dir = "_provisioner"
+description = 'create GCP resources using Terraform'
+usage = '''
+flag "--init"
+flag "-a --action <action>" default="apply"
+'''
+run = [
+  '''
+  {% if flag(name="init") == "true" %}
+  terraform init
+  {% endif %}
+  ''',
+  'terraform {{flag(name="action")}}'
+]
+
+[tasks.prov_fmt]
+run = "terraform fmt ."

@@ -1,0 +1,3 @@
+project_id = "sandbox-omar-mochtar"
+region     = "asia-southeast2"
+gh_repo    = "iomarmochtar/sample-ansible-role-test-through-iap-test"

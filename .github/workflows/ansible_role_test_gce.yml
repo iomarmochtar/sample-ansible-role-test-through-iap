@@ -1,0 +1,31 @@
+name: Ansible Role Test in GCE
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read 
+      id-token: write
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+
+      - uses: jdx/mise-action@be3be2260bc02bc3fbf94c5e2fed8b7964baf074 # v3.4.0
+        with:
+          version: 2025.11.3
+          install: true
+          cache: true
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Authenticate to Google Cloud
+        uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # v2.1.13
+        with:
+          workload_identity_provider: projects/543595765479/locations/global/workloadIdentityPools/ansible-lab-cicd-pool/providers/ansible-lab-github-provider
+          service_account: ansible-lab-cicd-sa@sandbox-omar-mochtar.iam.gserviceaccount.com
+
+      - name: Molecule test
+        run: mise run test --auto-destroy

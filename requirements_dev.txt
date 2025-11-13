@@ -1,0 +1,4 @@
+-r requirements.txt
+molecule==25.9.0
+molecule-plugins[gce]==25.8.12
+pytest-testinfra==10.2.2

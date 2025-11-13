@@ -1,0 +1,9 @@
+---
+
+- name: Install package dependencies
+  ansible.builtin.apt:
+    name:
+      - python3
+      - python3-venv
+    update_cache: true
+    state: present

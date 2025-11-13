@@ -1,0 +1,11 @@
+[tools]
+python = {version = "3.11", postinstall = "pip3 install -r requirements_dev.txt"}
+gcloud = "529.0.0"
+
+
+[tasks.test]
+dir = "demo-role"
+usage = '''
+flag "--auto-destroy"
+'''
+run = 'molecule test {% if flag(name="auto-destroy") != "true" %}--destroy=never{% endif %}'

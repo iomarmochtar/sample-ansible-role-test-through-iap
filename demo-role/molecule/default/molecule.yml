@@ -1,0 +1,38 @@
+---
+driver:
+  name: gce
+  project_id: sandbox-omar-mochtar
+  auth_kind: application
+  region: asia-southeast2
+  vpc_host_project: sandbox-omar-mochtar
+  network_name: ansible-lab-vpc
+  subnetwork_name: ansible-lab-subnet
+  service_accounts:
+    - email: ansible-lab-instance-sa@sandbox-omar-mochtar.iam.gserviceaccount.com
+      scopes: ["https://www.googleapis.com/auth/cloud-platform"]
+  instance_os_type: linux
+  ssh_connection_options:
+    - -o ProxyCommand="../../../helpers/iap_ssh_proxy.sh %h sandbox-omar-mochtar" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+
+platforms:
+  - name: molecule-ubuntu2404-demo-role
+    zone: asia-southeast2-b
+    machine_type: e2-medium
+    image: projects/ubuntu-os-cloud/global/images/family/ubuntu-2404-lts-amd64
+
+provisioner:
+  name: ansible
+  config_options:
+    ssh_connection:
+      control_path: ~/.ansible/cp/%%h-%%r
+      control_master: auto
+      control_persist: 1200
+      pipelining: true
+
+  env:
+    ANSIBLE_ROLES_PATH: ../../..
+
+verifier:
+  name: testinfra
+  options:
+    s: true
