@@ -5,10 +5,10 @@ driver:
   auth_kind: application
   region: asia-southeast2
   vpc_host_project: sandbox-omar-mochtar
-  network_name: ansible-lab-vpc
-  subnetwork_name: ansible-lab-subnet
+  network_name: ans-role-test-vpc
+  subnetwork_name: ans-role-test-subnet
   service_accounts:
-    - email: ansible-lab-instance-sa@sandbox-omar-mochtar.iam.gserviceaccount.com
+    - email: ans-role-test-instance-sa@sandbox-omar-mochtar.iam.gserviceaccount.com
       scopes: ["https://www.googleapis.com/auth/cloud-platform"]
   instance_os_type: linux
   ssh_connection_options:

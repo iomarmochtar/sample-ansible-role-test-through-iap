@@ -24,8 +24,8 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # v2.1.13
         with:
-          workload_identity_provider: projects/543595765479/locations/global/workloadIdentityPools/ansible-lab-cicd-pool/providers/ansible-lab-github-provider
-          service_account: ansible-lab-cicd-sa@sandbox-omar-mochtar.iam.gserviceaccount.com
+          workload_identity_provider: projects/543595765479/locations/global/workloadIdentityPools/ans-role-test-cicd-pool/providers/ans-role-test-github-provider
+          service_account: ans-role-test-cicd-sa@sandbox-omar-mochtar.iam.gserviceaccount.com
 
       - name: Molecule test
         run: mise run test --auto-destroy
